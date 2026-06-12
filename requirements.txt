@@ -1,0 +1,11 @@
+accelerate>=1.0.1
+datasets>=3.0.0
+openai>=1.51.0
+pandas>=2.2.3
+peft>=0.13.2
+PyYAML>=6.0.2
+requests>=2.32.3
+torch>=2.4.0
+transformers>=4.45.0
+trl>=0.11.4
+

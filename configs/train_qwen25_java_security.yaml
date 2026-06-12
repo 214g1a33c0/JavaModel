@@ -1,0 +1,36 @@
+seed: 7
+base_model: Qwen/Qwen2.5-7B-Instruct
+system_prompt_path: prompts/system_prompt.txt
+max_seq_length: 4096
+learning_rate: 0.0002
+weight_decay: 0.01
+warmup_ratio: 0.03
+num_train_epochs: 3
+lr_scheduler_type: cosine
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+logging_steps: 10
+eval_steps: 100
+save_steps: 100
+save_total_limit: 2
+bf16: true
+packing: false
+dataloader_num_workers: 8
+report_to: none
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  bias: none
+  task_type: CAUSAL_LM
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
